@@ -28,7 +28,7 @@ Se corre desde adentro de `inicial/`:
 
 ```bash
 cd inicial
-pytest                             # corre tests_lineal/ y tests/
+pytest                             # corre tests_lineal/, tests/ y tests_api/
 ..\.venv\Scripts\python.exe -m pytest
 
 pytest --headed --slowmo 300       # para ver el navegador mientras corre
@@ -59,6 +59,8 @@ En PowerShell, también puedes ejecutar las pruebas desde `inicial` sin activar 
 | `pages/components/` | Encabezado compartido y page objects de inventario, carrito y checkout. |
 | `flows/compra_flow.py` | Flujo de compra a partir de una sesión iniciada. |
 | `tests/test_login.py` | Pruebas de login, carrito, ordenamiento y compra. |
+| `api/restful_booker.py` | Cliente de la API pública Restful-Booker. |
+| `tests_api/` | Pruebas de creación, consulta y eliminación de reservas. |
 | `datos.py` | Usuarios y comprador de prueba. |
 | `conftest.py` | Configuración: `data-test` como test id, espera de 10 s y captura en fallos. |
 
@@ -76,6 +78,14 @@ confirmacion = CompraFlow(page).comprar(["Sauce Labs Backpack"])
 El flujo recibe nombres exactos de productos y devuelve `CheckoutCompletoPage`.
 Usa `COMPRADOR` de `datos.py` por defecto; se puede proporcionar otro `Comprador`
 mediante `CompraFlow(page, comprador)`. Una lista vacía produce `ValueError`.
+
+Las pruebas de API usan las credenciales públicas de demostración de Restful-Booker
+y crean reservas con datos ficticios. Cada prueba elimina la reserva que crea;
+requieren acceso a Internet y no necesitan abrir un navegador. Para ejecutarlas:
+
+```powershell
+..\.venv\Scripts\python.exe -m pytest tests_api
+```
 
 ## 4. Tu misión (55 minutos)
 
